@@ -1,0 +1,138 @@
+.reading-screen {
+  padding: 20px 16px;
+  padding-top: calc(40px + var(--safe-area-top));
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  min-height: 100%;
+  padding-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.reading-header {
+  margin-bottom: 32px;
+  padding: 0 8px;
+}
+
+.screen-title {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--color-rich-gold);
+  margin-bottom: 8px;
+}
+
+.screen-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.readings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 0 8px;
+}
+
+.reading-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(61, 40, 23, 0.7), rgba(61, 40, 23, 0.5));
+  border: 2px solid var(--border-gold);
+  border-radius: 20px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease backwards;
+  min-height: 160px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reading-card-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.reading-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4), 0 0 30px rgba(212, 175, 55, 0.2);
+  border-color: var(--color-gold-light);
+}
+
+.reading-card:hover .reading-card-gradient {
+  opacity: 1;
+}
+
+.reading-card.selected {
+  border-color: var(--color-gold-light);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(244, 208, 63, 0.15));
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.5), inset 0 0 30px rgba(212, 175, 55, 0.1);
+}
+
+.reading-card.selected .reading-card-gradient {
+  opacity: 1;
+}
+
+.reading-card:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+.reading-card-icon {
+  color: var(--color-rich-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: rgba(212, 175, 55, 0.15);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  transition: transform 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.reading-card:hover .reading-card-icon {
+  transform: scale(1.15) rotate(5deg);
+  background: rgba(212, 175, 55, 0.25);
+}
+
+.reading-card-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.reading-card-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.reading-card-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+

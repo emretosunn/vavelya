@@ -1,0 +1,338 @@
+.home-screen {
+  padding: 0;
+  padding-top: calc(30px + var(--safe-area-top));
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* Hero Section with Gradient */
+.hero-section {
+  position: relative;
+  padding: 40px 24px 60px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.hero-gradient {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(61, 40, 23, 0.3) 40%,
+    transparent 70%
+  );
+  animation: gradientRotate 20s ease infinite;
+  pointer-events: none;
+}
+
+@keyframes gradientRotate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-greeting {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-rich-gold), var(--color-gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  animation: fadeInUp 0.8s ease;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-rich-gold);
+  margin-bottom: 20px;
+  padding: 0 24px;
+}
+
+.daily-horoscope {
+  margin-bottom: 40px;
+  padding: 0 24px;
+}
+
+.horoscope-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(61, 40, 23, 0.8), rgba(61, 40, 23, 0.6));
+  border: 2px solid var(--border-gold);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2), inset 0 0 40px rgba(212, 175, 55, 0.05);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.horoscope-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(30%, 30%) rotate(180deg);
+  }
+}
+
+.horoscope-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(212, 175, 55, 0.3), inset 0 0 50px rgba(212, 175, 55, 0.08);
+}
+
+.horoscope-icon {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.horoscope-text {
+  color: var(--text-primary);
+  line-height: 1.8;
+  font-size: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.popular-readings {
+  margin-bottom: 40px;
+  padding: 0 24px;
+}
+
+.readings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.reading-card {
+  cursor: pointer;
+  position: relative;
+  background: linear-gradient(135deg, rgba(61, 40, 23, 0.4), rgba(61, 40, 23, 0.2));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 24px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease backwards;
+  aspect-ratio: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background Icon - Large, Transparent, with Gradient */
+.reading-card-bg-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.15;
+  color: var(--icon-color);
+  filter: blur(2px);
+  transition: all 0.6s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.reading-card:hover .reading-card-bg-icon {
+  opacity: 0.25;
+  transform: translate(-50%, -50%) scale(1.2) rotate(10deg);
+  filter: blur(1px);
+}
+
+/* Gradient Overlays */
+.reading-card-gradient-1 {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    var(--icon-color) 0%,
+    transparent 60%
+  );
+  opacity: 0.1;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.reading-card-gradient-2 {
+  position: absolute;
+  bottom: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.2) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.reading-card:hover .reading-card-gradient-1 {
+  opacity: 0.2;
+  animation: gradientPulse 3s ease-in-out infinite;
+}
+
+.reading-card:hover .reading-card-gradient-2 {
+  opacity: 0.15;
+}
+
+@keyframes gradientPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.reading-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 
+    0 20px 60px rgba(212, 175, 55, 0.3),
+    0 0 40px rgba(212, 175, 55, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, rgba(61, 40, 23, 0.6), rgba(61, 40, 23, 0.4));
+}
+
+.reading-card:active {
+  transform: translateY(-8px) scale(1.01);
+}
+
+/* Content Container */
+.reading-card-content {
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+  padding-top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+}
+
+.reading-name {
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--color-rich-gold), var(--color-gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+  transition: all 0.4s ease;
+  letter-spacing: 0.5px;
+}
+
+.reading-card:hover .reading-name {
+  filter: brightness(1.2);
+}
+
+.favorites-quick-access {
+  margin-bottom: 40px;
+  padding: 0 24px;
+}
+
+.quick-access-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(61, 40, 23, 0.8), rgba(61, 40, 23, 0.6));
+  border: 2px solid var(--border-gold);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.quick-access-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(212, 175, 55, 0.3);
+}
+
+.quick-access-icon {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.quick-access-card p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 15px;
+  text-align: center;
+}
+
