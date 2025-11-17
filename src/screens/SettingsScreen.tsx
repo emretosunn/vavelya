@@ -1,11 +1,14 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Bell, HelpCircle, Moon, Edit2, Save, X, History, ChevronRight } from 'lucide-react'
+import { Bell, HelpCircle, Moon, Sun, Monitor, Edit2, Save, X, History, ChevronRight, ChevronDown } from 'lucide-react'
 import { getUserProfile, saveUserProfile, UserProfile, getAllReadings } from '../utils/localStorage'
+import { useTheme } from '../context/ThemeContext'
 import './SettingsScreen.css'
 
 const SettingsScreen = () => {
   const navigate = useNavigate()
+  const { themeMode, resolvedTheme, setThemeMode } = useTheme()
+  const themeSelectRef = useRef<HTMLDivElement | null>(null)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [isEditing, setIsEditing] = useState(false)
   const [editForm, setEditForm] = useState<UserProfile>({
@@ -14,6 +17,7 @@ const SettingsScreen = () => {
     relationshipStatus: null,
   })
   const [errors, setErrors] = useState<{ name?: string; age?: string; relationship?: string }>({})
+  const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false)
 
   useEffect(() => {
     const userProfile = getUserProfile()
@@ -55,6 +59,17 @@ const SettingsScreen = () => {
     document.addEventListener('visibilitychange', handleVisibilityChange)
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
   }, [isEditing])
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (themeSelectRef.current && !themeSelectRef.current.contains(event.target as Node)) {
+        setIsThemeDropdownOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick)
+    return () => document.removeEventListener('mousedown', handleOutsideClick)
+  }, [])
 
   const handleEdit = () => {
     setIsEditing(true)
@@ -117,6 +132,39 @@ const SettingsScreen = () => {
   }
 
   const readingHistoryCount = getAllReadings().length
+
+  const themeOptions = [
+    {
+      value: 'system' as const,
+      label: 'Cihaz Ayarını Kullan',
+      description: 'Telefonunun temasına otomatik uyum sağla',
+      icon: Monitor,
+    },
+    {
+      value: 'dark' as const,
+      label: 'Koyu Gece',
+      description: 'Klasik Vavelya atmosferi',
+      icon: Moon,
+    },
+    {
+      value: 'light' as const,
+      label: 'Aydınlık Gün',
+      description: 'Ferahlık isteyenler için',
+      icon: Sun,
+    },
+  ]
+
+  const themeDescription =
+    themeMode === 'system'
+      ? `Cihaz temasına göre (${resolvedTheme === 'dark' ? 'Koyu' : 'Aydınlık'})`
+      : `${themeMode === 'dark' ? 'Koyu' : 'Aydınlık'} tema aktif`
+
+  const activeThemeOption = themeOptions.find((option) => option.value === themeMode) || themeOptions[0]
+
+  const handleThemeSelect = (value: typeof themeOptions[number]['value']) => {
+    setThemeMode(value)
+    setIsThemeDropdownOpen(false)
+  }
 
   return (
     <div className="settings-screen">
@@ -251,14 +299,48 @@ const SettingsScreen = () => {
 
         <section className="settings-section">
           <h2 className="section-title">Görünüm</h2>
-          <div className="settings-item">
-            <div className="settings-item-icon">
-              <Moon size={20} />
+          <div className="settings-item theme-settings" ref={themeSelectRef}>
+            <div className="settings-item-header">
+              <div className="settings-item-icon">
+                <Moon size={20} />
+              </div>
+              <div className="settings-item-content">
+                <h3 className="settings-item-title">Tema</h3>
+                <p className="settings-item-description">{themeDescription}</p>
+              </div>
             </div>
-            <div className="settings-item-content">
-              <h3 className="settings-item-title">Tema</h3>
-              <p className="settings-item-description">Koyu mod (şu an aktif)</p>
-            </div>
+            <button
+              type="button"
+              className={`theme-select ${isThemeDropdownOpen ? 'open' : ''}`}
+              onClick={() => setIsThemeDropdownOpen((prev) => !prev)}
+            >
+              <div className="theme-select-info">
+                <span className="theme-select-label">{activeThemeOption.label}</span>
+                <span className="theme-select-description">{activeThemeOption.description}</span>
+              </div>
+              <ChevronDown size={18} className="theme-select-icon" />
+            </button>
+            {isThemeDropdownOpen && (
+              <div className="theme-select-dropdown">
+                {themeOptions.map((option) => {
+                  const Icon = option.icon
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className={`theme-select-option ${themeMode === option.value ? 'active' : ''}`}
+                      onClick={() => handleThemeSelect(option.value)}
+                    >
+                      <Icon size={18} />
+                      <div className="theme-select-option-texts">
+                        <span className="theme-option-label">{option.label}</span>
+                        <span className="theme-option-description">{option.description}</span>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
         </section>
 

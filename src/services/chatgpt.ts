@@ -18,6 +18,10 @@ export interface ReadingResponse {
   interpretation: string
 }
 
+export interface DailyHoroscopeResponse {
+  message: string
+}
+
 // Eski interface'ler (geriye dönük uyumluluk için)
 export interface CoffeeReadingRequest {
   images: string[]
@@ -235,6 +239,95 @@ Yorumunu doğal ve samimi bir dille yaz, sanki bir falcı arkadaşına anlatıyo
       }
     }
     
+    throw error
+  }
+}
+
+export const fetchDailyHoroscope = async (
+  userProfile: {
+    name: string
+    age: number
+    relationshipStatus: string
+  }
+): Promise<DailyHoroscopeResponse> => {
+  const apiKey = import.meta.env.VITE_OPENAI_API_KEY
+
+  if (!apiKey) {
+    throw new Error('OpenAI API key bulunamadı. Lütfen .env dosyasında VITE_OPENAI_API_KEY değişkenini ayarlayın.')
+  }
+
+  const prompt = `Sen günlük burç yorumları yazan bir astroloji editörüsün. ${userProfile.name} adında ${userProfile.age} yaşında, ${getRelationshipStatusLabel(userProfile.relationshipStatus)} bir kişi için bugüne özel kısa bir mesaj yaz.
+
+Kurallar:
+1. Mesaj en fazla 2 cümle ve 45-60 kelime olsun.
+2. İlk cümle dikkat çekici, ikinci cümle harekete geçirici olsun.
+3. Genel temayı \"bugünün enerjisi\" üzerinden anlat ama aynı metni tekrar etme.
+4. Pozitif ve gizemli bir ton kullan, emoji kullanma.
+5. Türkçe yaz ve cümle sonunda nokta ile bitir.`
+
+  try {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text',
+                text: prompt,
+              },
+            ],
+          },
+        ],
+        max_tokens: 200,
+        temperature: 0.85,
+      }),
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}))
+      throw new Error(
+        errorData.error?.message || `API hatası: ${response.status} ${response.statusText}`
+      )
+    }
+
+    const data = await response.json()
+
+    if (!data.choices || !data.choices[0] || !data.choices[0].message) {
+      throw new Error('API yanıtı beklenmeyen formatta')
+    }
+
+    const message = data.choices[0].message.content.trim()
+
+    if (!message) {
+      throw new Error('API boş yanıt döndürdü')
+    }
+
+    return { message }
+  } catch (error) {
+    console.error('Günlük burç yorumu oluşturulamadı:', error)
+
+    if (error instanceof Error) {
+      if (error.message.includes('API key')) {
+        throw new Error('OpenAI API anahtarı bulunamadı. Lütfen ayarları kontrol edin.')
+      }
+      if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+        throw new Error('OpenAI API anahtarı geçersiz. Lütfen API anahtarınızı kontrol edin.')
+      }
+      if (error.message.includes('429') || error.message.includes('rate limit')) {
+        throw new Error('API kullanım limiti aşıldı. Lütfen daha sonra tekrar deneyin.')
+      }
+      if (error.message.includes('network') || error.message.includes('fetch')) {
+        throw new Error('İnternet bağlantısı hatası. Lütfen bağlantınızı kontrol edin.')
+      }
+    }
+
     throw error
   }
 }

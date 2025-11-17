@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(61, 40, 23, 0.6);
+  background: rgba(var(--surface-card-rgb), 0.6);
   border: 2px solid var(--border-gold);
   border-radius: 12px;
   color: var(--color-rich-gold);
@@ -72,7 +72,7 @@
 }
 
 .user-info-card {
-  background: linear-gradient(135deg, rgba(61, 40, 23, 0.8), rgba(61, 40, 23, 0.6));
+  background: linear-gradient(135deg, rgba(var(--surface-card-rgb), 0.8), rgba(var(--surface-card-rgb), 0.6));
   border: 2px solid var(--border-gold);
   border-radius: 20px;
   padding: 20px;
@@ -126,7 +126,7 @@
 }
 
 .selected-cards-preview {
-  background: linear-gradient(135deg, rgba(61, 40, 23, 0.8), rgba(61, 40, 23, 0.6));
+  background: linear-gradient(135deg, rgba(var(--surface-card-rgb), 0.8), rgba(var(--surface-card-rgb), 0.6));
   border: 2px solid var(--border-gold);
   border-radius: 20px;
   padding: 20px;
@@ -213,7 +213,7 @@
 }
 
 .tarot-card {
-  background: linear-gradient(135deg, rgba(61, 40, 23, 0.6), rgba(61, 40, 23, 0.4));
+  background: linear-gradient(135deg, rgba(var(--surface-card-rgb), 0.6), rgba(var(--surface-card-rgb), 0.4));
   border: 2px solid var(--border-gold);
   border-radius: 16px;
   padding: 20px 16px;
@@ -230,7 +230,7 @@
 }
 
 .tarot-card:hover {
-  background: linear-gradient(135deg, rgba(61, 40, 23, 0.8), rgba(61, 40, 23, 0.6));
+  background: linear-gradient(135deg, rgba(var(--surface-card-rgb), 0.8), rgba(var(--surface-card-rgb), 0.6));
   border-color: var(--color-gold-light);
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);

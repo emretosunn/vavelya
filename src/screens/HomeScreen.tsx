@@ -1,12 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Sparkles, Coffee, Heart, Star } from 'lucide-react'
 import { getUserProfile } from '../utils/localStorage'
+import { fetchDailyHoroscope } from '../services/chatgpt'
 import './HomeScreen.css'
+
+const HOROSCOPE_STORAGE_KEY = 'vavelya_daily_horoscope'
 
 const HomeScreen = () => {
   const navigate = useNavigate()
   const [userName, setUserName] = useState<string>('')
+  const [dailyHoroscope, setDailyHoroscope] = useState<string>('')
+  const [isHoroscopeLoading, setIsHoroscopeLoading] = useState<boolean>(false)
+  const [horoscopeError, setHoroscopeError] = useState<string>('')
   const location = useLocation()
 
   useEffect(() => {
@@ -19,6 +25,54 @@ const HomeScreen = () => {
   }, [location])
   
   // Sayfa görünür olduğunda da kontrol et
+  const loadDailyHoroscope = useCallback(async () => {
+    const todayKey = new Date().toISOString().split('T')[0]
+
+    try {
+      const cached = localStorage.getItem(HOROSCOPE_STORAGE_KEY)
+      if (cached) {
+        const parsed = JSON.parse(cached) as { date: string; text: string }
+        if (parsed.date === todayKey) {
+          setDailyHoroscope(parsed.text)
+          return
+        }
+      }
+    } catch (error) {
+      console.error('Günlük burç cache okunamadı:', error)
+    }
+
+    setIsHoroscopeLoading(true)
+    setHoroscopeError('')
+
+    try {
+      const profile = getUserProfile()
+      const response = await fetchDailyHoroscope({
+        name: profile?.name || 'Vavelya Dostu',
+        age: profile?.age ?? 25,
+        relationshipStatus: profile?.relationshipStatus ?? 'single',
+      })
+
+      setDailyHoroscope(response.message)
+      localStorage.setItem(
+        HOROSCOPE_STORAGE_KEY,
+        JSON.stringify({ date: todayKey, text: response.message })
+      )
+    } catch (error) {
+      console.error('Günlük burç yorumunu getirirken hata oluştu:', error)
+      setHoroscopeError(
+        error instanceof Error
+          ? error.message
+          : 'Burç yorumu alınırken bir hata oluştu.'
+      )
+    } finally {
+      setIsHoroscopeLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    loadDailyHoroscope()
+  }, [loadDailyHoroscope])
+
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (!document.hidden) {
@@ -26,12 +80,13 @@ const HomeScreen = () => {
         if (profile?.name) {
           setUserName(profile.name)
         }
+        loadDailyHoroscope()
       }
     }
     
     document.addEventListener('visibilitychange', handleVisibilityChange)
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
-  }, [])
+  }, [loadDailyHoroscope])
 
   const popularReadings = [
     { id: 1, name: 'Kahve Falı', icon: Coffee, color: '#8B4513' },
@@ -56,11 +111,14 @@ const HomeScreen = () => {
       {/* Daily Horoscope with Enhanced Design */}
       <div className="daily-horoscope">
         <h2 className="section-title">Günlük Burç Yorumu</h2>
-        <div className="horoscope-card">
+        <div className="horoscope-card" onClick={loadDailyHoroscope}>
           <div className="horoscope-icon">✨</div>
           <p className="horoscope-text">
-            Bugün yıldızlar size özel mesajlar gönderiyor. 
-            Ruh halinize uygun bir fal seçerek başlayabilirsiniz.
+            {isHoroscopeLoading
+              ? 'Yıldızlar mesajını yazıyor...'
+              : horoscopeError
+                ? 'Bugün yıldızlardan haber alamadık. Tekrar denemek için karta dokunun.'
+                : dailyHoroscope || 'Bugünün enerjisi seni yeni bir fal seçmeye çağırıyor.'}
           </p>
         </div>
       </div>

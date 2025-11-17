@@ -98,6 +98,133 @@
   line-height: 1.4;
 }
 
+.settings-item.theme-settings {
+  flex-direction: column;
+  align-items: stretch;
+  cursor: default;
+}
+
+.settings-item.theme-settings .settings-item-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.settings-item.theme-settings .settings-item-icon {
+  align-self: flex-start;
+}
+
+.theme-select {
+  margin-top: 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.theme-select.open {
+  border-color: var(--color-gold-light);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+}
+
+.theme-select-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.theme-select-label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.theme-select-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.theme-select-icon {
+  transition: transform 0.3s ease;
+}
+
+.theme-select.open .theme-select-icon {
+  transform: rotate(180deg);
+}
+
+.theme-select-dropdown {
+  margin-top: 8px;
+  width: 100%;
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(var(--surface-card-rgb), 0.95), rgba(var(--surface-card-rgb), 0.85));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease forwards;
+  z-index: 2;
+}
+
+.theme-select-option {
+  width: 100%;
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-select-option:hover {
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.theme-select-option.active {
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--color-rich-gold);
+}
+
+.theme-select-option-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-option-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.theme-option-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .toggle-switch {
   position: relative;
   display: inline-block;

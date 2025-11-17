@@ -10,6 +10,8 @@
   --bg-primary: var(--color-velvet-black);
   --bg-secondary: var(--color-dark-brown);
   --bg-card: rgba(61, 40, 23, 0.6);
+  --surface-card-rgb: 61, 40, 23;
+  --surface-hero-rgb: 61, 40, 23;
   
   /* Metin Renkleri */
   --text-primary: #ffffff;
@@ -25,6 +27,27 @@
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-left: env(safe-area-inset-left, 0px);
   --safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+:root[data-theme='light'] {
+  --color-dark-brown: #f4e7d7;
+  --color-velvet-black: #fffdf8;
+  --color-rich-gold: #b8860b;
+  --color-gold-light: #f3c86c;
+  --color-gold-dark: #a67100;
+
+  --bg-primary: #fffdf8;
+  --bg-secondary: #f3e3d1;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --surface-card-rgb: 255, 255, 255;
+  --surface-hero-rgb: 255, 244, 228;
+
+  --text-primary: #1f1208;
+  --text-secondary: rgba(31, 18, 8, 0.7);
+  --text-accent: #a06b00;
+
+  --border-gold: rgba(168, 107, 0, 0.6);
+  --shadow-gold: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
 * {
