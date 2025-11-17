@@ -13,6 +13,7 @@ import LoveReadingScreen from './screens/LoveReadingScreen'
 import HoroscopeReadingScreen from './screens/HoroscopeReadingScreen'
 import FavoritesScreen from './screens/FavoritesScreen'
 import SettingsScreen from './screens/SettingsScreen'
+import PremiumScreen from './screens/PremiumScreen'
 import { isOnboardingCompleted } from './utils/localStorage'
 import { requestAllPermissions } from './utils/permissions'
 
@@ -69,6 +70,7 @@ function AppContent() {
                 <Route path="/reading-history" element={<ReadingHistoryScreen />} />
                 <Route path="/favorites" element={<FavoritesScreen />} />
                 <Route path="/settings" element={<SettingsScreen />} />
+                <Route path="/premium" element={<PremiumScreen />} />
               </Routes>
             </Layout>
           ) : (

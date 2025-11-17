@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Bell, HelpCircle, Moon, Sun, Monitor, Edit2, Save, X, History, ChevronRight, ChevronDown } from 'lucide-react'
+import { Bell, HelpCircle, Moon, Sun, Monitor, Edit2, Save, X, History, ChevronRight, ChevronDown, Crown } from 'lucide-react'
 import { getUserProfile, saveUserProfile, UserProfile, getAllReadings } from '../utils/localStorage'
 import { useTheme } from '../context/ThemeContext'
 import './SettingsScreen.css'
@@ -173,6 +173,20 @@ const SettingsScreen = () => {
       </div>
 
       <div className="settings-sections">
+        <section className="settings-section">
+          <h2 className="section-title">Premium</h2>
+          <div className="settings-item clickable premium-card" onClick={() => navigate('/premium')}>
+            <div className="settings-item-icon premium-icon">
+              <Crown size={20} />
+            </div>
+            <div className="settings-item-content">
+              <h3 className="settings-item-title">Vavelya Premium</h3>
+              <p className="settings-item-description">Limitsiz yorum, hızlı sonuç ve özel içerikler</p>
+            </div>
+            <ChevronRight size={20} className="settings-item-arrow" />
+          </div>
+        </section>
+
         <section className="settings-section">
           <h2 className="section-title">Profil</h2>
           

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Sparkles, Coffee, Heart, Star } from 'lucide-react'
+import { Sparkles, Coffee, Heart, Star, Crown } from 'lucide-react'
 import { getUserProfile } from '../utils/localStorage'
 import { fetchDailyHoroscope } from '../services/chatgpt'
 import './HomeScreen.css'
@@ -99,6 +99,10 @@ const HomeScreen = () => {
     <div className="home-screen">
       {/* Hero Section with Gradient */}
       <div className="hero-section">
+        <button className="premium-entry-chip" onClick={() => navigate('/premium')}>
+          <Crown size={16} />
+          Premium’a Geç
+        </button>
         <div className="hero-content">
           <h1 className="home-greeting">
             {userName ? `Merhaba ${userName}!` : 'Merhaba!'}

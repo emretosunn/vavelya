@@ -6,6 +6,7 @@ export interface UserProfile {
 
 const STORAGE_KEY = 'vavelya_user_profile'
 const ONBOARDING_KEY = 'vavelya_onboarding_completed'
+const PREMIUM_STATUS_KEY = 'vavelya_premium_status'
 
 export const getUserProfile = (): UserProfile | null => {
   try {
@@ -47,9 +48,43 @@ export const clearUserData = (): void => {
   try {
     localStorage.removeItem(STORAGE_KEY)
     localStorage.removeItem(ONBOARDING_KEY)
+    localStorage.removeItem(PREMIUM_STATUS_KEY)
   } catch (error) {
     console.error('Error clearing user data:', error)
   }
+}
+
+export interface PremiumStatus {
+  isActive: boolean
+  purchasedAt?: string
+  platform?: string
+  orderId?: string
+}
+
+export const getPremiumStatus = (): PremiumStatus => {
+  try {
+    const data = localStorage.getItem(PREMIUM_STATUS_KEY)
+    if (!data) {
+      return { isActive: false }
+    }
+    return JSON.parse(data) as PremiumStatus
+  } catch (error) {
+    console.error('Error reading premium status:', error)
+    return { isActive: false }
+  }
+}
+
+export const setPremiumStatus = (status: PremiumStatus): void => {
+  try {
+    localStorage.setItem(PREMIUM_STATUS_KEY, JSON.stringify(status))
+  } catch (error) {
+    console.error('Error saving premium status:', error)
+  }
+}
+
+export const isPremiumUser = (): boolean => {
+  const status = getPremiumStatus()
+  return !!status.isActive
 }
 
 // Favoriler için yapı

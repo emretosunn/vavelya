@@ -16,13 +16,15 @@ React + Capacitor ile geliştirilmiş mobil fal uygulaması.
 npm install
 ```
 
-2. **OpenAI API Key Kurulumu:**
+2. **OpenAI API Key + Premium Ürün ID Kurulumu:**
    - Proje kök dizininde `.env` dosyası oluşturun
-   - İçine şunu ekleyin:
+   - İçine şunları ekleyin:
    ```
    VITE_OPENAI_API_KEY=your_api_key_here
+   VITE_PREMIUM_PRODUCT_ID=com.vavelya.premium
    ```
-   - OpenAI API key'inizi [OpenAI Platform](https://platform.openai.com/api-keys) adresinden alabilirsiniz
+   - OpenAI API anahtarınızı [OpenAI Platform](https://platform.openai.com/api-keys) adresinden alın
+   - `VITE_PREMIUM_PRODUCT_ID` değeri Google Play Console'da düzenlediğiniz tek seferlik (non-consumable) ürün kimliği olmalıdır
    - **Önemli:** `.env` dosyası git'e commit edilmemelidir (zaten .gitignore'da)
 
 3. Geliştirme sunucusunu başlatın:
@@ -87,6 +89,7 @@ Uygulama şu izinleri kullanır:
 - Galeri erişimi (fotoğraf seçimi için)
 - Bildirimler (günlük hatırlatıcılar için)
 - İnternet (ChatGPT API için)
+- Google Play Faturalandırma (Premium satın alma için)
 
 ### iOS için:
 ```bash
@@ -118,6 +121,7 @@ src/
 2. **Fal Bak** - Fal türü seçimi
 3. **Favoriler** - Kaydedilmiş fallar
 4. **Ayarlar** - Uygulama ayarları
+5. **Premium** - Free vs Premium karşılaştırması, Google Play satın alma akışı
 
 ## 🛠️ Teknolojiler
 
@@ -127,4 +131,29 @@ src/
 - Capacitor 7
 - React Router DOM
 - Lucide React (İkonlar)
+- cordova-plugin-purchase + @awesome-cordova-plugins/in-app-purchase-2 (Google Play ödemeleri)
+
+## 💳 Premium & Google Play Satın Alma
+
+1. **Google Play Console:**
+   - `com.vavelya.app` uygulaması için `yetkili test cihazı` ekleyin
+   - Ürünler → Uygulama içi ürünler → Yeni ürün oluştur
+   - Tür olarak **Tek seferlik ürün (non-consumable)** seçin
+   - Ürün kimliği olarak `.env` dosyasındaki `VITE_PREMIUM_PRODUCT_ID` değerini kullanın
+   - Fiyatlandırmayı tanımlayıp taslak olarak kaydedin (test için yayınlamadan kullanılabilir)
+
+2. **Geliştirici İçin Test:**
+   - Test cihazınıza Play Store'da geliştirici hesabıyla giriş yapın
+   - Uygulamayı debug/release (test imzası) olarak yükleyin
+   - Premium ekranındaki “Premium Satın Al” butonu Google Play ödeme sayfasını açar
+
+3. **Satın alma mantığı:**
+   - `cordova-plugin-purchase` arka planda Google Play Billing'i kullanır
+   - Satın alma tamamlandığında üyelik bilgisi `localStorage` içinde `vavelya_premium_status` anahtarıyla saklanır
+   - “Satın Alımı Geri Yükle” butonu `store.refresh()` çağırarak Google hesabınızla eşleşen satın almaları doğrular
+
+4. **Yayın Öncesi Check-list:**
+   - Ürün kimliği canlı ortamda yayınlanmış olmalı
+   - Production imzalı APK/AAB ile test satın almasını doğrulayın
+   - Google Play Console’da Geliştirici Hesabı > Monetization setup adımları tamamlanmalı
 

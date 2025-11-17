@@ -18,6 +18,30 @@
   overflow: hidden;
 }
 
+.premium-entry-chip {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(var(--surface-card-rgb), 0.5);
+  color: var(--color-rich-gold);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.premium-entry-chip:hover {
+  transform: translateY(-2px);
+  background: rgba(212, 175, 55, 0.2);
+}
+
 .hero-gradient {
   position: absolute;
   top: -50%;

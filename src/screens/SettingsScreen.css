@@ -104,6 +104,23 @@
   cursor: default;
 }
 
+.premium-card {
+  background: linear-gradient(135deg, rgba(var(--surface-card-rgb), 0.9), rgba(var(--surface-card-rgb), 0.6));
+  border-width: 2px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, rgba(var(--surface-card-rgb), 0.95), rgba(var(--surface-card-rgb), 0.7));
+}
+
+.premium-icon {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--color-rich-gold);
+}
+
 .settings-item.theme-settings .settings-item-header {
   display: flex;
   gap: 16px;
