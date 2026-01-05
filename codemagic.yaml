@@ -6,7 +6,7 @@ workflows:
     scripts:
       - name: Get Flutter packages
         script: |
-          cd vavelyas
+          cd vavelya
           flutter packages pub get
       - name: Flutter build iOS
         script: |
