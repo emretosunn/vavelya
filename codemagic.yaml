@@ -6,9 +6,11 @@ workflows:
     scripts:
       - name: Get Flutter packages
         script: |
+          cd vavelyas
           flutter packages pub get
       - name: Flutter build iOS
         script: |
+          cd vavelya # Klasör ismin neyse onu yaz
           flutter build ios --release --no-codesign
     artifacts:
-      - build/ios/iphoneos/*.app
+      - vavelya/build/ios/iphoneos/*.app
